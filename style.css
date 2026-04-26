@@ -1,0 +1,163 @@
+/* Base reset & terminal background */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0a;
+  color: #00ff41;
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Terminal window container */
+.terminal {
+  max-width: 800px;
+  margin: 40px auto;
+  border: 1px solid #00ff41;
+  border-radius: 4px;
+  background: #0d0d0d;
+  position: relative;
+}
+
+/* Terminal title bar */
+.terminal-bar {
+  background: #1a1a1a;
+  border-bottom: 1px solid #00ff41;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #00ff41;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-bar::before {
+  content: '● ● ●';
+  color: #ff5f56;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+/* Terminal body */
+.terminal-body {
+  padding: 16px 20px;
+  line-height: 1.6;
+  font-size: 14px;
+  min-height: 300px;
+}
+
+/* Command prompt lines */
+.prompt {
+  color: #00ff41;
+  margin-bottom: 2px;
+}
+
+.prompt-symbol {
+  color: #00ff41;
+}
+
+/* ls output header */
+.ls-header {
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* Link entries */
+.link-entry {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.link-entry .perm {
+  color: #666;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.link-entry .name {
+  color: #00cc33;
+  white-space: nowrap;
+}
+
+.link-entry a {
+  color: #00ff41;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.link-entry a:hover {
+  color: #33ff66;
+  text-shadow: 0 0 8px #00ff41, 0 0 16px #00ff41;
+}
+
+.link-entry .desc {
+  color: #888;
+  font-size: 13px;
+}
+
+/* Arrow symbol */
+.arrow {
+  color: #00ff41;
+}
+
+/* Cursor blink */
+.cursor {
+  display: inline-block;
+  color: #00ff41;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Error message */
+.error-msg {
+  color: #ff3333;
+  padding: 8px 0;
+}
+
+/* CRT scanline overlay */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .terminal {
+    margin: 20px 12px;
+    border-radius: 0;
+  }
+  .terminal-body {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .link-entry {
+    gap: 6px;
+  }
+  .link-entry .perm {
+    display: none;
+  }
+}
