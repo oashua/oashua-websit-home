@@ -93,19 +93,17 @@ body {
   word-break: break-all;
 }
 
-.link-entry a:hover {
+.link-entry a:hover .name {
   color: #33ff66;
+}
+
+.link-entry a:hover {
   text-shadow: 0 0 8px #00ff41, 0 0 16px #00ff41;
 }
 
 .link-entry .desc {
-  color: #888;
-  font-size: 13px;
-}
-
-/* Arrow symbol */
-.arrow {
-  color: #00ff41;
+  color: #aaa;
+  font-size: 14px;
 }
 
 /* Cursor blink */

@@ -29,6 +29,16 @@
       return d.innerHTML;
     }
 
+    const DESCRIPTIONS = {
+      concert_searcher: '音乐会检索系统 — 按曲目/标题搜索，支持城市、时间、票价筛选',
+      html_slides_ai_generator: 'AI生成HTML演示文稿 — 用AI+HTML制作可定制、轻量的幻灯片',
+      kt_ne_tools: '拆弹手册辅助网站 — Keep Talking and Nobody Explodes 拆弹辅助工具',
+      open_simplypiano: '开源钢琴练习 — abcjs乐谱渲染+麦克风频率检测',
+      other_tools: '实用工具合集 — 鼠标断触检测、节拍测量器、图片尺寸测量、RSA加密解密',
+      scholar_tools: 'Bib文献管理助手 — BibTeX文献编辑、导入导出、预览管理',
+      yogioh_tools: '游戏王助手 — 连栗炮计算、卡组批量转卡密',
+    };
+
     async function loadPages() {
       try {
         const res = await fetch(API_URL);
@@ -47,13 +57,11 @@
         output.innerHTML = `<div class="ls-header">total ${pagesRepos.length}</div>` +
           pagesRepos.map(r => {
             const url = `${BASE_URL}/${r.name}/`;
-            const desc = r.description ? `<span class="desc">// ${esc(r.description)}</span>` : '';
+            const desc = DESCRIPTIONS[r.name] || (r.description ? esc(r.description) : '');
             return `<div class="link-entry">` +
               `<span class="perm">drwxr-xr-x</span>` +
-              `<span class="name">${esc(r.name)}</span>` +
-              `${desc}` +
-              `<span class="arrow">→</span>` +
-              `<a href="${url}" target="_blank">${esc(url)}</a>` +
+              `<a href="${url}" target="_blank"><span class="name">${esc(r.name)}</span></a>` +
+              `<span class="desc">// ${esc(desc)}</span>` +
               `</div>`;
           }).join('');
 
